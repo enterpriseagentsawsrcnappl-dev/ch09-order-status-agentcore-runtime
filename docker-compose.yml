@@ -1,0 +1,24 @@
+# Local stack: the order-status agent API plus PostgreSQL 16 with pgvector.
+# Run: docker compose up --build   then open http://localhost:19009/docs
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: orders
+      POSTGRES_PASSWORD: orders-local
+      POSTGRES_DB: orders
+    ports: ["25009:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U orders -d orders"]
+      interval: 3s
+      retries: 20
+
+  api:
+    build: .
+    environment:
+      ORDERS_DATABASE_URL: postgresql://orders:orders-local@postgres:5432/orders
+      ORDERS_MODEL_PROVIDER: offline
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports: ["19009:8000"]
