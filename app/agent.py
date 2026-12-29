@@ -3,7 +3,7 @@
 Loop: authenticate -> recall session memory -> classify intent -> plan tool calls (bounded)
 -> call tools through the gateway registry, tracing each call -> compose reply -> mask -> remember.
 The agent never widens its own access: the shopper comes from the verified identity, and every
-order lookup is checked against that shopper. No LangGraph: there is no approval gate in this PRD.
+order lookup is checked against that shopper. No LangGraph: there is no approval gate in this design.
 """
 
 from __future__ import annotations

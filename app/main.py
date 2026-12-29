@@ -24,8 +24,7 @@ app = FastAPI(
     title="Order Status Agent on AgentCore Runtime (ch09)",
     version="0.1.0",
     description="Answers shopper order-status and return-policy questions through a gateway of tools, keeps 30 minutes "
-                "of session memory, traces every tool call, and reports cost per 1,000 sessions. "
-                "PRD: PRD-CH09-ORDER-STATUS-AGENTCORE-RUNTIME.",
+                "of session memory, traces every tool call, and reports cost per 1,000 sessions.",
 )
 
 
